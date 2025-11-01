@@ -1,0 +1,14 @@
+
+{
+  "inputs": {
+    "video_path": "data/example.mp4",
+    "gps_imu_json": "data/frames_pose.json"
+  },
+  "modules": {
+    "detection":     {"weights": "weights/yolo/best_yolov11n.pt", "imgsz": 1280, "conf": 0.25, "out_csv": "runs/detections.csv"},
+    "tracking":      {"iou_thresh": 0.3, "max_age": 5},
+    "classification": {"prompts_csv": "prompts.csv", "lora_path": "weights/clip/visual_lora.pt", "batch_size": 16, "out_csv": "runs/classified.csv"},
+    "localization":  {"mode": "moge2", "last_k": 5, "px_scale_m": 0.01, "out_geojson": "runs/geopoints.geojson"},
+    "export":        {"out_json": "runs/out.json"}
+  }
+}
